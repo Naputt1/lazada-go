@@ -1,0 +1,101 @@
+{
+  "result": {
+    "result": {
+      "date": "2026-11-01",
+      "end_date": "2026-11-07",
+      "comparison": {
+        "date": "2026-10-01",
+        "new_buyers": "100",
+        "pageviews": "8000",
+        "buyers": "700",
+        "total_promoted_revenue": {
+          "currency": "SGD",
+          "value": "1000.00"
+        },
+        "unique_visitors": "2500",
+        "total_promoted_orders": "100",
+        "average_order_value": {
+          "currency": "SGD",
+          "value": "10.00"
+        },
+        "revenue_per_buyer": {
+          "currency": "SGD",
+          "value": "1.43"
+        },
+        "total_promoted_units_sold": "120"
+      },
+      "buyers": "800",
+      "total_promoted_revenue": {
+        "currency": "SGD",
+        "value": "1234.56"
+      },
+      "unique_visitors": "3000",
+      "total_promoted_orders": "123",
+      "compare_end_date": "2026-10-07",
+      "comparison_daily": [
+        {
+          "date": "2026-10-01",
+          "new_buyers": "2",
+          "pageviews": "1300",
+          "buyers": "14",
+          "total_promoted_revenue": {
+            "currency": "SGD",
+            "value": "180.00"
+          },
+          "unique_visitors": "450",
+          "total_promoted_orders": "18",
+          "average_order_value": {
+            "currency": "SGD",
+            "value": "10.00"
+          },
+          "revenue_per_buyer": {
+            "currency": "SGD",
+            "value": "12.86"
+          },
+          "total_promoted_units_sold": "22"
+        }
+      ],
+      "new_buyers": "120",
+      "pageviews": "9000",
+      "compare_start_date": "2026-10-01",
+      "daily": [
+        {
+          "date": "2026-11-01",
+          "new_buyers": "3",
+          "pageviews": "1500",
+          "buyers": "15",
+          "total_promoted_revenue": {
+            "currency": "SGD",
+            "value": "200.00"
+          },
+          "unique_visitors": "500",
+          "total_promoted_orders": "20",
+          "average_order_value": {
+            "currency": "SGD",
+            "value": "10.00"
+          },
+          "revenue_per_buyer": {
+            "currency": "SGD",
+            "value": "13.33"
+          },
+          "total_promoted_units_sold": "25"
+        }
+      ],
+      "average_order_value": {
+        "currency": "SGD",
+        "value": "10.04"
+      },
+      "revenue_per_buyer": {
+        "currency": "SGD",
+        "value": "1.54"
+      },
+      "total_promoted_units_sold": "150",
+      "start_date": "2026-11-01"
+    },
+    "error_msg": "null",
+    "success": "true",
+    "error_code": "null"
+  },
+  "code": "0",
+  "request_id": "0ba2887315178178017221014"
+}

@@ -1,0 +1,32 @@
+{
+  "result": {
+    "result": {
+      "setting_status": "1",
+      "end_date": "2027-01-01",
+      "category_threshold_list": [
+        {
+          "category_name": "Health",
+          "category_id": "30001",
+          "current_commission_rate": "\"0.0500\"",
+          "min_commission_rate": "\"0.0100\"",
+          "max_commission_rate": "\"0.7900\"",
+          "setting_commission_rate": "\"0.0500\""
+        }
+      ],
+      "min_commission_rate": "\"0.0100\"",
+      "current_status": "1",
+      "current_all_commission_rate": "\"0.0500\"",
+      "max_commission_rate": "\"0.7900\"",
+      "setting_all_commission_rate": "\"0.0500\"",
+      "long_term": "false",
+      "campaign_id": "101100052196030",
+      "open": "true",
+      "start_date": "2026-12-01"
+    },
+    "error_msg": "null",
+    "success": "true",
+    "error_code": "null"
+  },
+  "code": "0",
+  "request_id": "0ba2887315178178017221014"
+}

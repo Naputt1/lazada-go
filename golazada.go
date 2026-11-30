@@ -88,6 +88,7 @@ type Client[T any] struct {
 	Seller                     SellerService
 	SellerVoucher              SellerVoucherService
 	ServiceMarket              ServiceMarketService
+	SponsoredAffiliate         SponsoredAffiliateService
 	SponsoredSolutions         SponsoredSolutionsService
 	StoreDecoration            StoreDecorationService
 	StoreFlashSale             StoreFlashSaleService
@@ -135,6 +136,7 @@ func NewClient[T any](app App, opts ...Option[T]) *Client[T] {
 	c.Seller = &SellerServiceOp[T]{client: c}
 	c.SellerVoucher = &SellerVoucherServiceOp[T]{client: c}
 	c.ServiceMarket = &ServiceMarketServiceOp[T]{client: c}
+	c.SponsoredAffiliate = &SponsoredAffiliateServiceOp[T]{client: c}
 	c.SponsoredSolutions = &SponsoredSolutionsServiceOp[T]{client: c}
 	c.StoreDecoration = &StoreDecorationServiceOp[T]{client: c}
 	c.StoreFlashSale = &StoreFlashSaleServiceOp[T]{client: c}

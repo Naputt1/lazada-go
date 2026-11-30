@@ -1,0 +1,27 @@
+{
+  "result": {
+    "result": {
+      "total": "320",
+      "data": [
+        {
+          "order_status": "DELIVERED",
+          "settlement_status": "SETTLED",
+          "category_name": "示例类目",
+          "fulfilled_time": "2026-11-05 14:30:00",
+          "order_number": "100001",
+          "product_id": "20001",
+          "sku_id": "30001",
+          "sub_order_id": "100002",
+          "product_name": "示例商品"
+        }
+      ],
+      "page_no": "1",
+      "page_size": "10"
+    },
+    "error_msg": "null",
+    "success": "true",
+    "error_code": "null"
+  },
+  "code": "0",
+  "request_id": "0ba2887315178178017221014"
+}

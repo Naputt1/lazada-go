@@ -1,0 +1,21 @@
+{
+  "result": {
+    "result": {
+      "success_item_ids": [
+        13764126071
+      ],
+      "failed_items": [
+        {
+          "error_msg": "item not in catalog",
+          "item_id": "13764126072",
+          "error_code": "NOT_IN_CATALOG"
+        }
+      ]
+    },
+    "error_msg": "null",
+    "success": "true",
+    "error_code": "null"
+  },
+  "code": "0",
+  "request_id": "0ba2887315178178017221014"
+}

@@ -1,0 +1,31 @@
+{
+  "result": {
+    "result": {
+      "total": "1200",
+      "page_no": "1",
+      "list": [
+        {
+          "units_sold": "15",
+          "revenue": {
+            "currency": "SGD",
+            "value": "450.00"
+          },
+          "item_id": "20001",
+          "spend": {
+            "currency": "SGD",
+            "value": "100.00"
+          },
+          "orders": "12",
+          "roi": "4.5",
+          "product_name": "示例商品"
+        }
+      ],
+      "page_size": "20"
+    },
+    "error_msg": "null",
+    "success": "true",
+    "error_code": "null"
+  },
+  "code": "0",
+  "request_id": "0ba2887315178178017221014"
+}

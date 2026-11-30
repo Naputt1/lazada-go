@@ -1,0 +1,41 @@
+{
+  "result": {
+    "result": {
+      "total": "86",
+      "data": [
+        {
+          "tax_amount": {
+            "currency": "SGD",
+            "value": "0.00"
+          },
+          "transaction_id": "EXAMPLE-TXN-001",
+          "amount": {
+            "currency": "SGD",
+            "value": "500.00"
+          },
+          "top_up_methods": "Top up from bank/3rd party wallet to credit balance",
+          "wallet": "OTHERS",
+          "date_time": "2026-11-05 14:30:00",
+          "total_amount": {
+            "currency": "SGD",
+            "value": "500.00"
+          },
+          "sub_category": "Bank transfer",
+          "detail": {
+            "tax_amount": "0.00"
+          },
+          "transaction_type": "TOPUP",
+          "category": "Top up",
+          "status": "SUCCESS"
+        }
+      ],
+      "page_no": "1",
+      "page_size": "20"
+    },
+    "error_msg": "null",
+    "success": "true",
+    "error_code": "null"
+  },
+  "code": "0",
+  "request_id": "0ba2887315178178017221014"
+}
