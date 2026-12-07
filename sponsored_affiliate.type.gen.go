@@ -49,7 +49,7 @@ type ResponseDataResultResult struct {
 	Daily                []Comparison        `json:"daily"`                  // [Required]
 	StartDate            string              `json:"start_date"`             // [Required]
 }
-type ResponseDataResultResultData struct {
+type ResponseDataResultResultList struct {
 	TaxAmount       FlexString          `json:"tax_amount"`       // [Required]
 	TransactionId   string              `json:"transaction_id"`   // [Required]
 	Amount          *SpendDrivenRevenue `json:"amount"`           // [Required]
@@ -76,13 +76,15 @@ type ResultComparison struct {
 	TotalPromotedUnitsSold string              `json:"total_promoted_units_sold"` // [Required]
 }
 type ResultList struct {
-	UnitsSold   string              `json:"units_sold"`   // [Required]
-	Revenue     *SpendDrivenRevenue `json:"revenue"`      // [Required]
-	ItemId      int64               `json:"item_id"`      // [Required]
-	Spend       *SpendDrivenRevenue `json:"spend"`        // [Required]
-	Orders      string              `json:"orders"`       // [Required]
-	Roi         string              `json:"roi"`          // [Required]
-	ProductName string              `json:"product_name"` // [Required]
+	OrderStatus      string `json:"order_status"`      // [Required]
+	SettlementStatus string `json:"settlement_status"` // [Required]
+	CategoryName     string `json:"category_name"`     // [Required]
+	FulfilledTime    string `json:"fulfilled_time"`    // [Required]
+	OrderNumber      string `json:"order_number"`      // [Required]
+	ProductId        int64  `json:"product_id"`        // [Required]
+	SkuId            int64  `json:"sku_id"`            // [Required]
+	SubOrderId       string `json:"sub_order_id"`      // [Required]
+	ProductName      string `json:"product_name"`      // [Required]
 }
 type ResultResult struct {
 	SettingStatus            string              `json:"setting_status"`              // [Required]
@@ -98,16 +100,14 @@ type ResultResult struct {
 	Open                     string              `json:"open"`                        // [Required]
 	StartDate                string              `json:"start_date"`                  // [Required]
 }
-type ResultResultData struct {
-	OrderStatus      string `json:"order_status"`      // [Required]
-	SettlementStatus string `json:"settlement_status"` // [Required]
-	CategoryName     string `json:"category_name"`     // [Required]
-	FulfilledTime    string `json:"fulfilled_time"`    // [Required]
-	OrderNumber      string `json:"order_number"`      // [Required]
-	ProductId        int64  `json:"product_id"`        // [Required]
-	SkuId            int64  `json:"sku_id"`            // [Required]
-	SubOrderId       string `json:"sub_order_id"`      // [Required]
-	ProductName      string `json:"product_name"`      // [Required]
+type ResultResultList struct {
+	UnitsSold   string              `json:"units_sold"`   // [Required]
+	Revenue     *SpendDrivenRevenue `json:"revenue"`      // [Required]
+	ItemId      int64               `json:"item_id"`      // [Required]
+	Spend       *SpendDrivenRevenue `json:"spend"`        // [Required]
+	Orders      string              `json:"orders"`       // [Required]
+	Roi         string              `json:"roi"`          // [Required]
+	ProductName string              `json:"product_name"` // [Required]
 }
 type SACampaignPauseResponse struct {
 	BaseResponse                                    // Common response fields
@@ -178,10 +178,10 @@ type SAOrderReportListResponseDataResult struct {
 	ErrorCode string                                     `json:"error_code"` // [Required]
 }
 type SAOrderReportListResponseDataResultResult struct {
-	Total    int64              `json:"total"`     // [Required]
-	Data     []ResultResultData `json:"data"`      // [Required]
-	PageNo   string             `json:"page_no"`   // [Required]
-	PageSize int64              `json:"page_size"` // [Required]
+	Total    int64        `json:"total"`     // [Required]
+	PageNo   string       `json:"page_no"`   // [Required]
+	List     []ResultList `json:"list"`      // [Required]
+	PageSize int64        `json:"page_size"` // [Required]
 }
 type SAProductReportListResponse struct {
 	BaseResponse                                        // Common response fields
@@ -194,10 +194,10 @@ type SAProductReportListResponseDataResult struct {
 	ErrorCode string                                       `json:"error_code"` // [Required]
 }
 type SAProductReportListResponseDataResultResult struct {
-	Total    int64        `json:"total"`     // [Required]
-	PageNo   string       `json:"page_no"`   // [Required]
-	List     []ResultList `json:"list"`      // [Required]
-	PageSize int64        `json:"page_size"` // [Required]
+	Total    int64              `json:"total"`     // [Required]
+	PageNo   string             `json:"page_no"`   // [Required]
+	List     []ResultResultList `json:"list"`      // [Required]
+	PageSize int64              `json:"page_size"` // [Required]
 }
 type SARevenueReportQueryResponse struct {
 	BaseResponse                                         // Common response fields
@@ -267,8 +267,8 @@ type SATransactionListResponseDataResult struct {
 }
 type SATransactionListResponseDataResultResult struct {
 	Total    int64                          `json:"total"`     // [Required]
-	Data     []ResponseDataResultResultData `json:"data"`      // [Required]
 	PageNo   string                         `json:"page_no"`   // [Required]
+	List     []ResponseDataResultResultList `json:"list"`      // [Required]
 	PageSize int64                          `json:"page_size"` // [Required]
 }
 type SpendDrivenRevenue struct {

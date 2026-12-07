@@ -2,7 +2,8 @@
   "result": {
     "result": {
       "total": "320",
-      "data": [
+      "page_no": "1",
+      "list": [
         {
           "order_status": "DELIVERED",
           "settlement_status": "SETTLED",
@@ -15,7 +16,6 @@
           "product_name": "示例商品"
         }
       ],
-      "page_no": "1",
       "page_size": "10"
     },
     "error_msg": "null",

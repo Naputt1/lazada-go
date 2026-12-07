@@ -2,7 +2,8 @@
   "result": {
     "result": {
       "total": "86",
-      "data": [
+      "page_no": "1",
+      "list": [
         {
           "tax_amount": {
             "currency": "SGD",
@@ -29,7 +30,6 @@
           "status": "SUCCESS"
         }
       ],
-      "page_no": "1",
       "page_size": "20"
     },
     "error_msg": "null",
