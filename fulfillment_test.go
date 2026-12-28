@@ -292,6 +292,76 @@ func Test_Fulfillment_PrintAWB(t *testing.T) {
 
 	t.Logf("Fulfillment.PrintAWB response: %#v", res)
 }
+func Test_Fulfillment_QuerySerialNumberList(t *testing.T) {
+	setup()
+	defer teardown()
+
+	serverURL := client.getServerURL()
+	fixture := "_whc_sn_list_resp.json"
+	data, err := loadFixtureSafe(fixture)
+	if err != nil {
+		t.Skipf("Skipping QuerySerialNumberList due to missing fixture: %v", err)
+	}
+
+	mockResp := map[string]interface{}{
+		"code": "0",
+		"data": data,
+	}
+	mockData, _ := json.Marshal(mockResp)
+
+	httpmock.RegisterResponder(
+		"POST",
+		fmt.Sprintf("%s/whc/sn/list*", serverURL),
+		func(req *http.Request) (*http.Response, error) {
+			resp := httpmock.NewStringResponse(200, string(mockData))
+			resp.Header.Set("Content-Type", "application/json")
+			return resp, nil
+		},
+	)
+
+	ctx := context.Background()
+	res, err := client.Fulfillment.QuerySerialNumberList(ctx)
+	if err != nil {
+		t.Logf("Fulfillment.QuerySerialNumberList returned error (possibly expected with mock data): %s", err)
+	}
+
+	t.Logf("Fulfillment.QuerySerialNumberList response: %#v", res)
+}
+func Test_Fulfillment_QuerySerialNumberProductLog(t *testing.T) {
+	setup()
+	defer teardown()
+
+	serverURL := client.getServerURL()
+	fixture := "_whc_sn_log_list_resp.json"
+	data, err := loadFixtureSafe(fixture)
+	if err != nil {
+		t.Skipf("Skipping QuerySerialNumberProductLog due to missing fixture: %v", err)
+	}
+
+	mockResp := map[string]interface{}{
+		"code": "0",
+		"data": data,
+	}
+	mockData, _ := json.Marshal(mockResp)
+
+	httpmock.RegisterResponder(
+		"POST",
+		fmt.Sprintf("%s/whc/sn/log/list*", serverURL),
+		func(req *http.Request) (*http.Response, error) {
+			resp := httpmock.NewStringResponse(200, string(mockData))
+			resp.Header.Set("Content-Type", "application/json")
+			return resp, nil
+		},
+	)
+
+	ctx := context.Background()
+	res, err := client.Fulfillment.QuerySerialNumberProductLog(ctx)
+	if err != nil {
+		t.Logf("Fulfillment.QuerySerialNumberProductLog returned error (possibly expected with mock data): %s", err)
+	}
+
+	t.Logf("Fulfillment.QuerySerialNumberProductLog response: %#v", res)
+}
 func Test_Fulfillment_ReadyToShip(t *testing.T) {
 	setup()
 	defer teardown()

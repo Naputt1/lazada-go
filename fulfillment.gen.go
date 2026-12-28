@@ -32,6 +32,12 @@ type FulfillmentService interface {
 	// PrintAWB Use this API to retrieve order-related documents, only for shipping labels.
 	// Path: /order/package/document/get
 	PrintAWB(ctx context.Context, req PrintAWBRequest) (*PrintAWBResponse, error)
+	// QuerySerialNumberList query Serial Number List
+	// Path: /whc/sn/list
+	QuerySerialNumberList(ctx context.Context) (*QuerySerialNumberListResponse, error)
+	// QuerySerialNumberProductLog query Serial Number Product Log
+	// Path: /whc/sn/log/list
+	QuerySerialNumberProductLog(ctx context.Context) (*QuerySerialNumberProductLogResponse, error)
 	// ReadyToShip Use this API to mark an order item as being ready to ship.
 	// Path: /order/rts
 	ReadyToShip(ctx context.Context, req ReadyToShipRequest) (*ReadyToShipResponse, error)
@@ -184,6 +190,40 @@ func (s *FulfillmentServiceOp[T]) PrintAWB(ctx context.Context, req PrintAWBRequ
 			return nil, fmt.Errorf("failed to decode response: %w", err)
 		}
 	}
+	resp.Code = wrapper.Code
+	resp.Type = wrapper.Type
+	resp.Message = wrapper.Message
+	resp.RequestID = wrapper.RequestID
+	return resp, nil
+}
+
+// QuerySerialNumberList query Serial Number List
+// Path: /whc/sn/list
+func (s *FulfillmentServiceOp[T]) QuerySerialNumberList(ctx context.Context) (*QuerySerialNumberListResponse, error) {
+	path := "/whc/sn/list"
+	var params map[string]string
+	wrapper, err := s.client.Post(ctx, path, params, nil)
+	if err != nil {
+		return nil, err
+	}
+	resp := new(QuerySerialNumberListResponse)
+	resp.Code = wrapper.Code
+	resp.Type = wrapper.Type
+	resp.Message = wrapper.Message
+	resp.RequestID = wrapper.RequestID
+	return resp, nil
+}
+
+// QuerySerialNumberProductLog query Serial Number Product Log
+// Path: /whc/sn/log/list
+func (s *FulfillmentServiceOp[T]) QuerySerialNumberProductLog(ctx context.Context) (*QuerySerialNumberProductLogResponse, error) {
+	path := "/whc/sn/log/list"
+	var params map[string]string
+	wrapper, err := s.client.Post(ctx, path, params, nil)
+	if err != nil {
+		return nil, err
+	}
+	resp := new(QuerySerialNumberProductLogResponse)
 	resp.Code = wrapper.Code
 	resp.Type = wrapper.Type
 	resp.Message = wrapper.Message

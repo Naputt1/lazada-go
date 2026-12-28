@@ -113,6 +113,13 @@ type PackResponseDataResult struct {
 type PackResponseDataResultData struct {
 	PackOrderList []PackOrder `json:"pack_order_list"` // [Required]
 }
+type Pagination struct {
+	CurrentPageCount string `json:"currentPageCount"` // [Required]
+	PageIndex        string `json:"pageIndex"`        // [Required]
+	TotalPage        string `json:"totalPage"`        // [Required]
+	PageSize         string `json:"pageSize"`         // [Required]
+	TotalCount       string `json:"totalCount"`       // [Required]
+}
 type PrintAWBRequest struct {
 	GetDocumentReq *GetDocumentReq `json:"getDocumentReq"` // [Required]
 }
@@ -133,6 +140,29 @@ type PrintAWBResponseDataResultData struct {
 	File    string `json:"file"`     // [Required]
 	PdfUrl  string `json:"pdf_url"`  // [Required]
 	DocType string `json:"doc_type"` // [Required]
+}
+type QuerySerialNumberListResponse struct {
+	BaseResponse                                          // Common response fields
+	Result       *QuerySerialNumberListResponseDataResult `json:"result,omitempty"` //
+}
+type QuerySerialNumberListResponseDataResult struct {
+	Pagination     *Pagination `json:"pagination"`     // [Required]
+	Data           interface{} `json:"data"`           // [Required]
+	E              interface{} `json:"e"`              // [Required]
+	ErrorMessage   string      `json:"errorMessage"`   // [Required]
+	ErrorCode      string      `json:"errorCode"`      // [Required]
+	SubErrorCode   string      `json:"subErrorCode"`   // [Required]
+	ScrollId       string      `json:"scrollId"`       // [Required]
+	ServiceIp      string      `json:"serviceIp"`      // [Required]
+	Total          int64       `json:"total"`          // [Required]
+	ExtendFieldMap interface{} `json:"extendFieldMap"` // [Required]
+	Success        bool        `json:"success"`        // [Required]
+	ReTry          string      `json:"reTry"`          // [Required]
+	Info           string      `json:"info"`           // [Required]
+}
+type QuerySerialNumberProductLogResponse struct {
+	BaseResponse                                          // Common response fields
+	Result       *QuerySerialNumberListResponseDataResult `json:"result,omitempty"` //
 }
 type ReadyToShipRequest struct {
 	OrderItemIds string `json:"order_item_ids"` // [Required]
